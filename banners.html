@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banners — Master of Garden DB</title>
+    <meta name="description" content="Gacha banner gallery for The Eminence in Shadow: Master of Garden.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+    <script>(function () { try { var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); document.documentElement.dataset.theme = t; } catch (e) { } })();</script>
+</head>
+<body data-page="banners">
+<header class="site-header">
+    <nav class="nav container">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">EiS</span>
+            <span class="brand-text">Master of Garden <span class="brand-sub">DB</span></span>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">☰</button>
+        <ul id="site-menu" class="nav-menu">
+            <li><a href="index.html" data-nav="home">Home</a></li>
+            <li><a href="Characters.html" data-nav="characters">Characters</a></li>
+            <li><a href="banners.html" data-nav="banners">Banners</a></li>
+            <li><a href="Events.html" data-nav="events">Events</a></li>
+            <li><button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙</button></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container section">
+    <h1>Banners</h1>
+    <p class="lead" style="color:var(--text-muted)">Gallery of gacha banners, newest first. <span id="banner-count"></span></p>
+    <div class="grid grid-wide" id="banner-grid"></div>
+    <div style="text-align:center; margin-top:1.75rem">
+        <button class="btn btn-ghost" id="load-more" type="button" hidden>Load more</button>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <span>Fan-made database for <strong>The Eminence in Shadow: Master of Garden</strong>.</span>
+        <span>Not affiliated with Aiming Inc. or Kadokawa. Game assets © their respective owners.</span>
+    </div>
+</footer>
+<script src="js/site.js"></script>
+<script src="js/banners.js"></script>
+</body>
+</html>

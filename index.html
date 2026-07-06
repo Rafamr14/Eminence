@@ -1,306 +1,95 @@
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Eminence in Shadow: Master of Garden</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
-    <link href="./css/Styles.css" rel="stylesheet"/>
-    <link href="./css/Styles-m.css" rel="stylesheet"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Eminence in Shadow: Master of Garden — Database</title>
+    <meta name="description" content="Fan-made database for The Eminence in Shadow: Master of Garden — characters, stats, skills, banners and event story transcripts.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+    <script>(function () { try { var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); document.documentElement.dataset.theme = t; } catch (e) { } })();</script>
 </head>
-<body>
-<header class="shadow-sm">
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand text-white" href="#">Eminence in Shadow: Master of Garden</a>
-            <button aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"
-                    class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link d-flex align-items-center" href="./index.html">
-                            <img class="me-2" height="24" src="./img/UI/Btn_L_01_Off.png" width="24" alt="Home"/>
-                            Home
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link d-flex align-items-center" href="./Characters.html">
-                            <img class="me-2" height="24" src="./img/UI/Btn_L_02_Off.png" width="24" alt="Characters"/>Characters
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link d-flex align-items-center" href="./banners.html">
-                            <img class="me-2" height="24" src="./img/UI/Btn_L_06_Off.png" width="24" alt="Banners"/>Banners
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link d-flex align-items-center" href="./Events.html">
-                            <img class="me-2" height="24" src="./img/UI/Btn_L_06_Off.png" width="24" alt="Events"/>Events
-                        </a>
-                    </li>
-                    <li class="nav-item ms-3">
-                        <button id="toggle-dark-mode" class="btn-custom">
-                            🌙 Night Mode
-                        </button>
-                    </li>
-                </ul>
-            </div>
-        </div>
+<body data-page="home">
+<header class="site-header">
+    <nav class="nav container">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">EiS</span>
+            <span class="brand-text">Master of Garden <span class="brand-sub">DB</span></span>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">☰</button>
+        <ul id="site-menu" class="nav-menu">
+            <li><a href="index.html" data-nav="home">Home</a></li>
+            <li><a href="Characters.html" data-nav="characters">Characters</a></li>
+            <li><a href="banners.html" data-nav="banners">Banners</a></li>
+            <li><a href="Events.html" data-nav="events">Events</a></li>
+            <li><button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙</button></li>
+        </ul>
     </nav>
 </header>
-<div class="container-fluid my-5">
-    <div class="row">
-        <div class="col-lg-3 mb-4">
-            <div class="server-time-container">
-                <h4 class="mb-3">Server Time</h4>
-                <p class="mb-1">Server Date and Time:</p>
-                <p id="server-time" class="fw-bold">Loading...</p>
-                <p class="mb-1">Time until reset:</p>
-                <p id="reset-countdown" class="fw-bold">Loading...</p>
-            </div>
 
-            <div class="news-article mt-4 pc-twits">
-                <h4 id="containerEventosFuturo" class="mb-3">Upcoming Events</h4>
-                <div class="d-flex flex-column align-items-center" data-importance="2">
-                    <a href="Events/40016.html">
-                        <img class="w-100 grayscale-on-finish" src="img/Eventos/Armaggedon14.png" alt="Event"/>
-                    </a>
-                    <h6 class="mt-2">15/02/2024 - 18/02/2024</h6>
-                </div>
-                <hr class="my-4"/>
-                <div class="row g-0 rounded overflow-hidden flex-md-row mb-4 h-md-250 position-relative twitterhide">
-                    <div class="col p-4 d-flex flex-column position-static">
-                        <div aria-label="Change language" class="btn-group w-100" role="group">
-                            <button class="btn btn-dark flex-fill" onclick="jptwitter()" type="button">JP</button>
-                            <button class="btn btn-dark flex-fill" onclick="engtwitter()" type="button">ENG</button>
-                        </div>
-                    </div>
-                    <div id="jp">
-                        <a class="twitter-timeline" data-height="600"
-                           href="https://twitter.com/ShadowgardenMoG?ref_src=twsrc%5Etfw">Tweets by ShadowgardenMoG</a>
-                        <script async="" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
-                    </div>
-                    <div id="eng" style="display: none">
-                        <a class="twitter-timeline" data-height="600"
-                           href="https://twitter.com/emishadow_rpg?ref_src=twsrc%5Etfw">Tweets by emishadow_rpg</a>
-                        <script async="" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
-                    </div>
-                </div>
+<section class="hero">
+    <div class="container hero-inner">
+        <div>
+            <h1>The Eminence in Shadow<br>Master of Garden</h1>
+            <p class="lead">A fan-made database for the game: every character with full stats and
+                skill values per level, gacha banners, and event story transcripts.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="Characters.html">Browse characters</a>
+                <a class="btn btn-ghost" href="Events.html">Event stories</a>
             </div>
         </div>
-        <div class="col-lg-6 mb-4">
-            <h1>New Character added</h1>
-            <a href="new-page.html" class="stretched-link-container">
-                <div class="custom-bg">
-                    <div class="row g-0 flex-md-row h-md-250 position-relative">
-                        <div class="col-md-8 p-4 d-flex flex-column position-static">
-                            <h5 class="mb-1">Rose: Moonlit Path</h5>
-                            <h6 class="mb-2 text-muted">«This is something I've been entrusted with!»</h6>
-                            <div class="mb-2 text-muted">Dec 15</div>
-                            <p class="card-text mb-auto">Rose: Moonlit Path now available!</p>
-                        </div>
-                        <div class="col-auto ms-auto d-none d-lg-block">
-                            <div class="image-container">
-                                <img alt="news image 1" class="img-fluid imagenesPost" src="img/CO/CO_1015041.png"/>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </a>
-        </div>
-        <div class="col-lg-3 mb-4">
-            <div class="news-article">
-                <h4 class="mb-3">Active Event</h4>
-                <hr/>
-                <h4 class="mt-4">Active Banners</h4>
-                <div class="d-flex flex-column align-items-center" data-importance="2">
-                    <img class="w-100 mb-2" src="./img/Banners/GB_10000001.png" style="max-width: 100%;" alt="Active Banner"/>
-                    <h6 class="mb-2">Test</h6>
-                    <div id="countdown13" class="fw-bold"></div>
-                </div>
-            </div>
-            <div class="news-article mt-4 mobile-twits">
-                <h4 id="containerEventosFuturo" class="mb-3">Upcoming Events</h4>
-                <div class="d-flex flex-column align-items-center" data-importance="2">
-                    <a href="Events/40016.html">
-                        <img class="w-100 grayscale-on-finish" src="img/Eventos/Armaggedon14.png" alt="Event"/>
-                    </a>
-                    <h6 class="mt-2">15/02/2024 - 18/02/2024</h6>
-                </div>
-                <hr class="my-4"/>
-                <div class="row g-0 rounded overflow-hidden flex-md-row mb-4 h-md-250 position-relative twitterhide">
-                    <div class="col p-4 d-flex flex-column position-static">
-                        <div aria-label="Change language" class="btn-group w-100" role="group">
-                            <button class="btn btn-dark flex-fill" onclick="jptwitter()" type="button">JP</button>
-                            <button class="btn btn-dark flex-fill" onclick="engtwitter()" type="button">ENG</button>
-                        </div>
-                    </div>
-                    <div id="jp">
-                        <a class="twitter-timeline" data-height="600"
-                           href="https://twitter.com/ShadowgardenMoG?ref_src=twsrc%5Etfw">Tweets by ShadowgardenMoG</a>
-                        <script async="" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
-                    </div>
-                    <div id="eng" style="display: none">
-                        <a class="twitter-timeline" data-height="600"
-                           href="https://twitter.com/emishadow_rpg?ref_src=twsrc%5Etfw">Tweets by emishadow_rpg</a>
-                        <script async="" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <img class="hero-art" src="img/CH/IL_1001011.png" alt="Shadow">
     </div>
-</div>
+</section>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ENjdO4Dr2bkBIFxQpeo5sYB1y1KXJH0C5eVjhIRoHc5q1a4DJUkQp1HKmGfN6KU"
-        crossorigin="anonymous"></script>
-<script>
-    function createCountdown(id, startDateUTC, endDateUTC) {
-        function updateCountdown() {
-            let currentDate = new Date();
-            let currentTimeUTC = currentDate.getTime() + (currentDate.getTimezoneOffset() * 60000);
-            let startDate = new Date(startDateUTC);
-            let endDate = new Date(endDateUTC);
+<main class="container section">
+    <div class="home-layout">
+        <div>
+            <section>
+                <div class="section-head">
+                    <h2>Latest characters</h2>
+                    <a class="more" href="Characters.html">View all →</a>
+                </div>
+                <div class="grid" id="latest-characters"></div>
+            </section>
+            <section class="section" style="padding-bottom:0">
+                <div class="section-head">
+                    <h2>Event stories</h2>
+                    <a class="more" href="Events.html">View all →</a>
+                </div>
+                <div class="grid grid-wide" id="latest-events"></div>
+            </section>
+        </div>
+        <aside>
+            <div class="panel">
+                <h3>🕑 Server time</h3>
+                <div class="stat-line"><span>Server time (UTC)</span><span class="value" id="server-time">—</span></div>
+                <div class="stat-line"><span>Daily reset in</span><span class="value" id="reset-countdown">—</span></div>
+            </div>
+            <div class="panel">
+                <h3>🔗 Official links</h3>
+                <div class="stat-line"><span>X (Japan)</span><a class="value" href="https://twitter.com/ShadowgardenMoG" target="_blank" rel="noopener">@ShadowgardenMoG</a></div>
+                <div class="stat-line"><span>X (Global)</span><a class="value" href="https://twitter.com/emishadow_rpg" target="_blank" rel="noopener">@emishadow_rpg</a></div>
+            </div>
+            <div class="panel">
+                <h3>📚 Database</h3>
+                <div class="stat-line"><span>Characters</span><span class="value" id="count-characters">—</span></div>
+                <div class="stat-line"><span>Events</span><span class="value" id="count-events">—</span></div>
+                <div class="stat-line"><span>Banners</span><span class="value" id="count-banners">—</span></div>
+            </div>
+        </aside>
+    </div>
+</main>
 
-            let difference = Math.floor((endDate - currentTimeUTC) / 1000);
-
-            let element = document.getElementById(id);
-
-            if (difference <= 0) {
-                clearInterval(timer);
-                element.innerHTML = 'The countdown is over';
-                let image = element.closest('.d-flex').querySelector('img');
-                if (image) {
-                    image.classList.add('grayscale');
-                }
-                return;
-            }
-
-            let days = Math.floor(difference / (24 * 60 * 60));
-            let hours = Math.floor((difference % (24 * 60 * 60)) / (60 * 60));
-            let minutes = Math.floor((difference % (60 * 60)) / 60);
-
-            element.innerHTML = `${days} days, ${hours} hours, ${minutes} minutes`;
-        }
-
-        let timer = setInterval(updateCountdown, 1000);
-        updateCountdown();
-    }
-
-    createCountdown('countdown13', '2024-08-06T04:00:00Z', '2024-08-20T04:00:00Z');
-
-    function getTimeRemaining(countdownText) {
-        let parts = countdownText.split(' ');
-        let days = parseInt(parts[0]);
-        let hours = parseInt(parts[2]);
-        let minutes = parseInt(parts[4]);
-        let total = days * 24 * 60 + hours * 60 + minutes;
-
-        return {
-            days: days,
-            hours: hours,
-            minutes: minutes,
-            total: total
-        };
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-        let container = document.getElementById('container');
-        if (container) {
-            let elements = container.querySelectorAll('[data-importance]');
-
-            let elementsArray = Array.from(elements);
-
-            elementsArray.sort(function (a, b) {
-                let timeRemainingA = getTimeRemaining(a.querySelector('[id^="countdown"]').textContent.trim());
-                let timeRemainingB = getTimeRemaining(b.querySelector('[id^="countdown"]').textContent.trim());
-
-                if (timeRemainingA.total < timeRemainingB.total) {
-                    return -1;
-                } else if (timeRemainingA.total > timeRemainingB.total) {
-                    return 1;
-                } else {
-                    let importanceA = parseInt(a.getAttribute('data-importance'));
-                    let importanceB = parseInt(b.getAttribute('data-importance'));
-                    return importanceA - importanceB;
-                }
-            });
-
-            elementsArray.forEach(function (element) {
-                container.appendChild(element);
-            });
-        }
-
-        startServerResetCountdown();
-    });
-
-    function startServerResetCountdown() {
-        function updateServerResetCountdown() {
-            let now = new Date();
-            let nowUTC = new Date(now.getTime() + now.getTimezoneOffset() * 60000);
-            let resetTime = new Date();
-            resetTime.setUTCHours(19, 0, 0, 0);
-
-            if (nowUTC > resetTime) {
-                resetTime.setUTCDate(resetTime.getUTCDate() + 1);
-            }
-
-            let timeRemaining = resetTime - nowUTC;
-            let hours = Math.floor(timeRemaining / (1000 * 60 * 60));
-            let minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
-            let seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
-
-            document.getElementById('reset-countdown').innerHTML = `${hours} hours, ${minutes} minutes, ${seconds} seconds`;
-
-            document.getElementById('server-time').innerHTML = nowUTC.toISOString().split('T')[0] + ' ' + nowUTC.toTimeString().split(' ')[0];
-        }
-
-        setInterval(updateServerResetCountdown, 1000);
-        updateServerResetCountdown();
-    }
-
-    function jptwitter() {
-        document.getElementById("eng").style.display = "none";
-        document.getElementById("jp").style.display = "block";
-    }
-
-    function engtwitter() {
-        document.getElementById("eng").style.display = "block";
-        document.getElementById("jp").style.display = "none";
-    }
-
-    const toggleDarkModeButton = document.getElementById('toggle-dark-mode');
-    const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
-
-    if (localStorage.getItem('dark-mode') === 'enabled') {
-        document.body.classList.add('dark-mode');
-        toggleDarkModeButton.textContent = '☀️ Day Mode';
-    } else if (localStorage.getItem('dark-mode') === 'disabled') {
-        document.body.classList.remove('dark-mode');
-        toggleDarkModeButton.textContent = '🌙 Night Mode';
-    } else if (prefersDarkScheme.matches) {
-        document.body.classList.add('dark-mode');
-        toggleDarkModeButton.textContent = '☀️ Day Mode';
-    }
-
-    toggleDarkModeButton.addEventListener('click', function () {
-        document.body.classList.toggle('dark-mode');
-
-        let darkModeEnabled = document.body.classList.contains('dark-mode');
-
-        if (darkModeEnabled) {
-            localStorage.setItem('dark-mode', 'enabled');
-            toggleDarkModeButton.textContent = '☀️ Day Mode';
-        } else {
-            localStorage.setItem('dark-mode', 'disabled');
-            toggleDarkModeButton.textContent = '🌙 Night Mode';
-        }
-    });
-</script>
+<footer class="site-footer">
+    <div class="container">
+        <span>Fan-made database for <strong>The Eminence in Shadow: Master of Garden</strong>.</span>
+        <span>Not affiliated with Aiming Inc. or Kadokawa. Game assets © their respective owners.</span>
+    </div>
+</footer>
+<script src="js/site.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>
