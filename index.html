@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="css/site.css">
     <script>(function () { try { var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); document.documentElement.dataset.theme = t; } catch (e) { } })();</script>
 </head>
@@ -29,58 +30,62 @@
     </nav>
 </header>
 
-<section class="hero">
-    <div class="container hero-inner">
-        <div>
-            <h1>The Eminence in Shadow<br>Master of Garden</h1>
-            <p class="lead">A fan-made database for the game: every character with full stats and
-                skill values per level, gacha banners, and event story transcripts.</p>
-            <div class="hero-actions">
-                <a class="btn btn-primary" href="Characters.html">Browse characters</a>
-                <a class="btn btn-ghost" href="Events.html">Event stories</a>
-            </div>
+<section class="hero-cinematic">
+    <img class="hero-bg" src="img/CH/IL_1001011.png" alt="">
+    <div class="hero-shade"></div>
+    <div class="container hero-content">
+        <p class="kicker">Fan-made database</p>
+        <h1>The Eminence in Shadow<br>Master of Garden</h1>
+        <p class="lead">Every character with full stats and per-level skill values,
+            gacha banners, and event story transcripts — in English and Japanese.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="Characters.html">Browse characters</a>
+            <a class="btn btn-ghost" href="Events.html">Event stories</a>
         </div>
-        <img class="hero-art" src="img/CH/IL_1001011.png" alt="Shadow">
+        <div class="hero-stats">
+            <span class="hero-stat"><span class="value" id="count-characters">—</span> characters</span>
+            <span class="hero-stat"><span class="value" id="count-events">—</span> events</span>
+            <span class="hero-stat"><span class="value" id="count-banners">—</span> banners</span>
+        </div>
     </div>
 </section>
 
-<main class="container section">
-    <div class="home-layout">
-        <div>
-            <section>
-                <div class="section-head">
-                    <h2>Latest characters</h2>
-                    <a class="more" href="Characters.html">View all →</a>
-                </div>
-                <div class="grid" id="latest-characters"></div>
-            </section>
-            <section class="section" style="padding-bottom:0">
-                <div class="section-head">
-                    <h2>Event stories</h2>
-                    <a class="more" href="Events.html">View all →</a>
-                </div>
-                <div class="grid grid-wide" id="latest-events"></div>
-            </section>
-        </div>
-        <aside>
-            <div class="panel">
-                <h3>🕑 Server time</h3>
-                <div class="stat-line"><span>Server time (UTC)</span><span class="value" id="server-time">—</span></div>
-                <div class="stat-line"><span>Daily reset in</span><span class="value" id="reset-countdown">—</span></div>
+<main class="container section home-layout">
+    <div class="home-main">
+        <section>
+            <div class="section-head">
+                <h2>Latest characters</h2>
+                <a class="more" href="Characters.html">View all →</a>
             </div>
-            <div class="panel">
-                <h3>🔗 Official links</h3>
-                <div class="stat-line"><span>X (Japan)</span><a class="value" href="https://twitter.com/ShadowgardenMoG" target="_blank" rel="noopener">@ShadowgardenMoG</a></div>
-                <div class="stat-line"><span>X (Global)</span><a class="value" href="https://twitter.com/emishadow_rpg" target="_blank" rel="noopener">@emishadow_rpg</a></div>
+            <div class="scroll-strip" id="latest-characters"></div>
+        </section>
+        <section class="section" style="padding-bottom:0">
+            <div class="section-head">
+                <h2>Event stories</h2>
+                <a class="more" href="Events.html">View all →</a>
             </div>
-            <div class="panel">
-                <h3>📚 Database</h3>
-                <div class="stat-line"><span>Characters</span><span class="value" id="count-characters">—</span></div>
-                <div class="stat-line"><span>Events</span><span class="value" id="count-events">—</span></div>
-                <div class="stat-line"><span>Banners</span><span class="value" id="count-banners">—</span></div>
-            </div>
-        </aside>
+            <div class="grid grid-wide" id="latest-events"></div>
+        </section>
     </div>
+    <aside class="home-side">
+        <div class="panel">
+            <h3>🕑 Server</h3>
+            <div class="reset-clock">
+                <div class="big" id="reset-countdown">—</div>
+                <div class="label">until daily reset (19:00 UTC)</div>
+            </div>
+            <div class="stat-line"><span>Server time (UTC)</span><span class="value" id="server-time">—</span></div>
+        </div>
+        <div class="panel">
+            <h3>⏳ Active events</h3>
+            <div id="live-events"><p class="empty-note" style="padding:0.5rem 0">Loading…</p></div>
+        </div>
+        <div class="panel">
+            <h3>🔗 Official links</h3>
+            <div class="stat-line"><span>X · Japan</span><a class="value" href="https://twitter.com/ShadowgardenMoG" target="_blank" rel="noopener">@ShadowgardenMoG</a></div>
+            <div class="stat-line"><span>X · Global</span><a class="value" href="https://twitter.com/emishadow_rpg" target="_blank" rel="noopener">@emishadow_rpg</a></div>
+        </div>
+    </aside>
 </main>
 
 <footer class="site-footer">

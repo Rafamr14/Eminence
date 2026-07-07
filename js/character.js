@@ -47,6 +47,36 @@ document.addEventListener("DOMContentLoaded", () => {
         return key.replace(".Percent", "").replace(/([a-z])([A-Z])/g, "$1 $2");
     }
 
+    const TILE_STATS = [
+        ["Health", "HP"],
+        ["PhysicalAttack", "Physical ATK"],
+        ["MagicAttack", "Magic ATK"],
+        ["PhysicalDefense", "Physical DEF"],
+        ["MagicDefense", "Magic DEF"],
+        ["CriticalMultiplier.Percent", "Crit multiplier"],
+    ];
+
+    function renderStatTiles(characters) {
+        const tilesEl = document.getElementById("stat-tiles");
+        if (!tilesEl) return;
+
+        // Show the highest available rarity as the headline numbers.
+        const best = characters.reduce((a, b) => (b.Rarity > a.Rarity ? b : a), characters[0]);
+        const rarityLabel = RARITY_LABELS[best.Rarity] ?? best.Rarity;
+
+        tilesEl.innerHTML = TILE_STATS.map(([key, label]) => {
+            let value = resolvePath(best, key);
+            if (value === undefined || value === null) value = "—";
+            if (key.endsWith(".Percent") && value !== "—") value = `${value}%`;
+            return `
+<div class="stat-tile">
+    <div class="label">${escapeHtml(label)}</div>
+    <div class="value">${escapeHtml(value)}</div>
+    <div class="hint">at rarity ${escapeHtml(rarityLabel)}</div>
+</div>`;
+        }).join("");
+    }
+
     function renderStats(characters) {
         const header = ["<tr><th>Stat</th>"];
         characters.forEach((ch) => {
@@ -197,7 +227,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const rarities = (characterData.Characters || []).filter(
                 (ch) => ch.CharacterCode === parseInt(code, 10)
             );
-            if (rarities.length) renderStats(rarities);
+            if (rarities.length) {
+                renderStatTiles(rarities);
+                renderStats(rarities);
+            }
 
             if (characterData.Characters && characterData.Characters[0]) {
                 renderBadges(characterData.Characters[0]);

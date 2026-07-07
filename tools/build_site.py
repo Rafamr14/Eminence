@@ -217,6 +217,7 @@ def page_shell(*, title: str, description: str, page: str, prefix: str, body: st
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="{prefix}css/site.css">
     <script>(function () {{ try {{ var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); document.documentElement.dataset.theme = t; }} catch (e) {{ }} }})();</script>
 </head>
@@ -248,20 +249,25 @@ def page_shell(*, title: str, description: str, page: str, prefix: str, body: st
 """
 
 
-def character_page(ch: dict) -> str:
+def character_page(ch: dict, group_name: str = "") -> str:
     code = ch["code"]
     title = ch["fullTitle"]
+    kicker = f"{group_name} · Character" if group_name else "Character"
+    released = f'Released {ch["date"]}' if ch.get("date") else ""
     body = f"""<main>
-    <section class="detail-hero">
-        <div class="container">
+    <section class="char-cover">
+        <img class="cover-art" id="character-art" src="../img/CH/IL_{code}.png" alt="{title}">
+        <div class="cover-shade"></div>
+        <div class="container cover-content">
+            <p class="kicker">{kicker}</p>
             <div class="title-row" id="title-row">
                 <h1 id="character-title">{title}</h1>
             </div>
-            <img class="detail-art" id="character-art" src="../img/CH/IL_{code}.png" alt="{title}">
+            <p class="cover-meta">{released}</p>
         </div>
     </section>
-    <div class="container section" id="character-root" data-character-code="{code}">
-        <div class="controls-row">
+    <div class="container section" id="character-root" data-character-code="{code}" style="padding-top:1.5rem">
+        <div class="controls-row" style="margin-top:0">
             <div class="lang-switch" role="group" aria-label="Language">
                 <button class="btn btn-sm btn-toggle active" data-lang="en" type="button">English</button>
                 <button class="btn btn-sm btn-toggle" data-lang="jp" type="button">日本語</button>
@@ -271,19 +277,18 @@ def character_page(ch: dict) -> str:
                 <span class="level-num" id="level-value">1</span>
             </label>
         </div>
-        <section>
-            <h2>Stats</h2>
-            <div class="table-wrap">
-                <table class="data-table"><tbody id="stats-body"></tbody></table>
-            </div>
-        </section>
-        <div class="skills-columns">
+        <div class="stat-tiles" id="stat-tiles"></div>
+        <div class="char-grid">
+            <section>
+                <h2>Stats by rarity</h2>
+                <div class="table-wrap">
+                    <table class="data-table"><tbody id="stats-body"></tbody></table>
+                </div>
+            </section>
             <section>
                 <h2>Skills</h2>
                 <div id="skills-list"></div>
-            </section>
-            <section>
-                <h2>Awaken</h2>
+                <h2 style="margin-top:1.75rem">Awaken</h2>
                 <div id="awaken-list"></div>
             </section>
         </div>
@@ -343,7 +348,7 @@ def cmd_generate() -> None:
     for group in characters["groups"]:
         for ch in group["characters"]:
             path = ROOT / "Characters" / f"{ch['code']}.html"
-            path.write_text(character_page(ch), encoding="utf-8")
+            path.write_text(character_page(ch, group["name"]), encoding="utf-8")
             count += 1
     print(f"Characters/: wrote {count} pages")
 
